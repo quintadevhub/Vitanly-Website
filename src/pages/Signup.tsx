@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
+import { friendlyError } from "../lib/errors";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -89,11 +90,7 @@ export default function Signup() {
       setPassword("");
       setConfirmPassword("");
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to create your account. Please try again."
-      );
+      setError(friendlyError(err, "Unable to create your account. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -103,7 +100,7 @@ export default function Signup() {
     "w-full rounded-xl border border-[#17352A]/15 bg-white px-4 py-3.5 text-sm text-[#17352A] outline-none transition placeholder:text-gray-400 focus:border-[#075B32] focus:ring-2 focus:ring-[#075B32]/10";
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#F7F4EC] px-4 py-12 sm:px-6">
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#F7F4EC] px-4 pb-16 pt-32 sm:px-6 md:pt-40">
       <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#075B32]/5 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-[#F28A16]/10 blur-3xl" />
 
@@ -115,10 +112,10 @@ export default function Signup() {
 
           <div className="relative">
             <Link to="/" className="text-lg font-semibold tracking-wide">
-              easydiet.in
+              VITANLY
             </Link>
             <p className="mt-2 text-xs uppercase tracking-[0.25em] text-white/60">
-              Healthy Eating Made Easy
+              Life, Well Nourished
             </p>
           </div>
 
@@ -149,7 +146,7 @@ export default function Signup() {
             to="/"
             className="text-sm font-semibold text-[#075B32] md:hidden"
           >
-            easydiet.in
+            VITANLY
           </Link>
 
           <div className="mt-5 md:mt-0">

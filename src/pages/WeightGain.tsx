@@ -85,7 +85,7 @@ const faqs = [
   {
     question: "Will my diet plan be personalised?",
     answer:
-      "Yes. EasyDiet is designed around your individual goal, food preferences, lifestyle and routine rather than providing the same plan to everyone.",
+      "Yes. VITANLY is designed around your individual goal, food preferences, lifestyle and routine rather than providing the same plan to everyone.",
   },
   {
     question: "How long does healthy weight gain take?",
@@ -102,7 +102,7 @@ const faqs = [
 export default function WeightGain() {
   const openWhatsApp = () => {
     window.open(
-      "https://wa.me/918923161712?text=Hi%20EasyDiet%2C%20I%20want%20to%20know%20more%20about%20the%20Healthy%20Weight%20Gain%20program.",
+      "https://wa.me/919792642193?text=Hi%20VITANLY%2C%20I%20want%20to%20know%20more%20about%20the%20Healthy%20Weight%20Gain%20program.",
       "_blank"
     );
   };
@@ -218,7 +218,7 @@ export default function WeightGain() {
               <p className="mt-8 max-w-3xl text-lg leading-8 text-[#17352A]/65">
                 Your body needs more than calories. It needs quality
                 nutrition, enough protein, balanced meals, energy and
-                consistency. EasyDiet focuses on creating a practical food
+                consistency. VITANLY focuses on creating a practical food
                 routine that supports your individual weight-gain journey.
               </p>
             </div>
@@ -233,7 +233,7 @@ export default function WeightGain() {
 
           <div className="mb-16 max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#B8D9A6]">
-              The EasyDiet difference
+              The VITANLY difference
             </p>
 
             <h2 className="mt-5 text-4xl font-medium leading-tight tracking-[-0.04em] md:text-5xl lg:text-6xl">
@@ -295,7 +295,7 @@ export default function WeightGain() {
               </h2>
 
               <p className="mt-7 max-w-xl text-lg leading-8 text-[#17352A]/65">
-                Instead of forcing you into a rigid routine, EasyDiet focuses
+                Instead of forcing you into a rigid routine, VITANLY focuses
                 on making healthy weight gain practical and sustainable.
               </p>
             </div>
@@ -512,7 +512,7 @@ export default function WeightGain() {
           </Link>
 
           <div className="text-sm text-white/40">
-            EasyDiet — Better Food · Healthy Life
+            VITANLY — Life, Well Nourished
           </div>
 
         </div>

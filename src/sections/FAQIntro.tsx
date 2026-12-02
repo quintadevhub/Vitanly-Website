@@ -4,9 +4,9 @@ import { useState } from "react";
 
 const faqs = [
   {
-    question: "What is EasyDiet?",
+    question: "What is VITANLY?",
     answer:
-      "EasyDiet is a personalised nutrition service designed to help you make better food choices around your goals, preferences and everyday routine.",
+      "VITANLY is a personalised nutrition service designed to help you make better food choices around your goals, preferences and everyday routine.",
   },
   {
     question: "Will my diet plan be personalised?",
@@ -14,14 +14,14 @@ const faqs = [
       "Yes. Your plan is designed around the information you share about your goals, food preferences, lifestyle and routine rather than following a one-size-fits-all approach.",
   },
   {
-    question: "Can EasyDiet help with weight loss?",
+    question: "Can VITANLY help with weight loss?",
     answer:
       "Yes. Our healthy weight-loss approach focuses on practical eating habits and sustainable changes rather than extreme restrictions.",
   },
   {
     question: "Can I use normal Indian food in my diet plan?",
     answer:
-      "Yes. EasyDiet is designed to work with the foods you normally eat. The goal is to make healthier choices practical within your existing lifestyle.",
+      "Yes. VITANLY is designed to work with the foods you normally eat. The goal is to make healthier choices practical within your existing lifestyle.",
   },
   {
     question: "Do I have to completely stop eating my favourite foods?",
@@ -29,19 +29,19 @@ const faqs = [
       "Not necessarily. A sustainable nutrition plan should be realistic. We focus on helping you understand portions, balance and better choices instead of simply banning foods.",
   },
   {
-    question: "How does the EasyDiet process work?",
+    question: "How does the VITANLY process work?",
     answer:
       "You first share your goals and lifestyle information. We then use that information to create a nutrition approach suited to your needs and help you move towards healthier everyday habits.",
   },
   {
-    question: "Can EasyDiet help with healthy weight gain?",
+    question: "Can VITANLY help with healthy weight gain?",
     answer:
       "Yes. Our healthy weight-gain approach focuses on nourishing food choices, appropriate eating habits and a practical routine that supports your goal.",
   },
   {
-    question: "Is EasyDiet suitable for everyone?",
+    question: "Is VITANLY suitable for everyone?",
     answer:
-      "Nutrition needs can vary significantly from person to person. EasyDiet is intended for general nutrition and lifestyle guidance. If you have a medical condition or specific clinical nutrition requirement, consult a qualified healthcare professional.",
+      "Nutrition needs can vary significantly from person to person. VITANLY is intended for general nutrition and lifestyle guidance. If you have a medical condition or specific clinical nutrition requirement, consult a qualified healthcare professional.",
   },
 ];
 
@@ -80,10 +80,10 @@ export default function FAQIntro() {
           </motion.div>
 
           <div>
-            <div className="overflow-hidden">
+            <div className="pb-2">
               <motion.h2
-                initial={{ y: "100%" }}
-                whileInView={{ y: 0 }}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
                   duration: 1,
@@ -111,7 +111,7 @@ export default function FAQIntro() {
               className="mt-10 max-w-[700px] text-lg leading-8 text-[#17352A]/60 md:text-xl md:leading-9"
             >
               Everything you need to know about personalised nutrition and
-              getting started with EasyDiet.
+              getting started with VITANLY.
             </motion.p>
           </div>
         </div>
@@ -193,7 +193,7 @@ export default function FAQIntro() {
           <p className="text-base leading-7 text-[#17352A]/50 md:text-lg">
             Still have a question?{" "}
             <a
-              href="https://wa.me/918923161712"
+              href="https://wa.me/919792642193"
               target="_blank"
               rel="noreferrer"
               className="font-medium text-[#075B32] underline decoration-[#075B32]/30 underline-offset-4 transition-colors hover:decoration-[#075B32]"

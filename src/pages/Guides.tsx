@@ -106,9 +106,9 @@ const faqs = [
       "Healthy eating does not automatically mean eliminating favourite foods. The aim is to understand balance, variety and habits that are practical for you.",
   },
   {
-    question: "How do I choose the right EasyDiet program?",
+    question: "How do I choose the right VITANLY program?",
     answer:
-      "Explore the weight-loss, weight-gain and healthy-lifestyle programs. Choose the option that best matches your goals, then contact EasyDiet to discuss the next steps.",
+      "Explore the weight-loss, weight-gain and healthy-lifestyle programs. Choose the option that best matches your goals, then contact VITANLY to discuss the next steps.",
   },
 ];
 
@@ -150,7 +150,7 @@ export default function Guides() {
 
   const openWhatsApp = () => {
     window.open(
-      "https://wa.me/918923161712?text=Hi%20EasyDiet%2C%20I%20would%20like%20nutrition%20guidance.",
+      "https://wa.me/919792642193?text=Hi%20VITANLY%2C%20I%20would%20like%20nutrition%20guidance.",
       "_blank",
       "noopener,noreferrer"
     );
@@ -168,7 +168,7 @@ export default function Guides() {
               transition={{ duration: 0.7 }}
             >
               <p className="mb-6 text-xs font-semibold uppercase tracking-[0.3em] text-[#075B32]">
-                The EasyDiet Journal
+                The VITANLY Journal
               </p>
 
               <h1 className="max-w-4xl text-5xl font-medium leading-[0.98] tracking-[-0.05em] sm:text-6xl md:text-7xl lg:text-[6.2rem]">
@@ -366,12 +366,12 @@ export default function Guides() {
         </div>
       </section>
 
-      {/* EASYDIET PHILOSOPHY */}
+      {/* VITANLY PHILOSOPHY */}
       <section className="bg-[#17352A] px-6 py-20 text-[#F7F4EC] md:px-10 lg:px-16 lg:py-28">
         <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#B8D9A6]">
-              The EasyDiet philosophy
+              The VITANLY philosophy
             </p>
 
             <h2 className="mt-5 max-w-2xl text-4xl font-medium leading-tight tracking-[-0.04em] md:text-5xl lg:text-6xl">
@@ -513,7 +513,7 @@ export default function Guides() {
             </h2>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/65">
-              Explore your goals with EasyDiet and find a
+              Explore your goals with VITANLY and find a
               practical next step towards healthier everyday
               habits.
             </p>
@@ -524,7 +524,7 @@ export default function Guides() {
             onClick={openWhatsApp}
             className="inline-flex w-fit items-center gap-3 rounded-full bg-[#F7F4EC] px-7 py-4 text-sm font-semibold text-[#17352A] transition hover:bg-white"
           >
-            Talk to EasyDiet
+            Talk to VITANLY
             <ArrowRight size={18} />
           </button>
         </div>
@@ -545,7 +545,7 @@ export default function Guides() {
           </Link>
 
           <span className="text-sm text-white/40">
-            EasyDiet — Better Food · Healthy Life
+            VITANLY — Life, Well Nourished
           </span>
         </div>
       </section>

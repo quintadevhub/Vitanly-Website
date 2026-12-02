@@ -76,7 +76,7 @@ const faqs = [
   {
     question: "Is this an extreme weight-loss diet?",
     answer:
-      "No. EasyDiet focuses on practical nutrition and sustainable habits rather than extreme restrictions or crash dieting.",
+      "No. VITANLY focuses on practical nutrition and sustainable habits rather than extreme restrictions or crash dieting.",
   },
   {
     question: "Will I have to stop eating my favourite foods?",
@@ -118,10 +118,10 @@ export default function WeightLoss() {
             Healthy Weight Loss
           </motion.p>
 
-          <div className="mt-9 overflow-hidden">
+          <div className="mt-9 pb-2">
             <motion.h1
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 1,
                 ease: [0.76, 0, 0.24, 1],
@@ -179,10 +179,10 @@ export default function WeightLoss() {
             </div>
 
             <div>
-              <div className="overflow-hidden">
+              <div className="pb-2">
                 <motion.h2
-                  initial={{ y: "100%" }}
-                  whileInView={{ y: 0 }}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{
                     duration: 1,
@@ -220,7 +220,7 @@ export default function WeightLoss() {
         <div className="mx-auto max-w-[1500px]">
           <div className="mb-20 grid gap-10 lg:grid-cols-[0.65fr_1.35fr]">
             <p className="text-[12px] font-semibold uppercase tracking-[0.28em] text-[#B8D9A6]">
-              The EasyDiet difference
+              The VITANLY difference
             </p>
 
             <h2 className="max-w-5xl text-4xl font-light leading-[1.02] tracking-[-0.04em] md:text-6xl lg:text-7xl">
@@ -513,7 +513,7 @@ export default function WeightLoss() {
                 type="button"
                 onClick={() => {
                   window.open(
-                    "https://wa.me/918923161712?text=Hi%20EasyDiet%2C%20I%20want%20to%20know%20more%20about%20the%20Healthy%20Weight%20Loss%20program.",
+                    "https://wa.me/919792642193?text=Hi%20VITANLY%2C%20I%20want%20to%20know%20more%20about%20the%20Healthy%20Weight%20Loss%20program.",
                     "_blank",
                     "noopener,noreferrer",
                   );
@@ -535,7 +535,7 @@ export default function WeightLoss() {
       <section className="bg-[#F7F4EC] px-6 py-16 md:px-10 lg:px-16">
         <div className="mx-auto flex max-w-[1500px] flex-col gap-5 border-t border-[#17352A]/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-[#17352A]/50">
-            Explore another EasyDiet program.
+            Explore another VITANLY program.
           </p>
 
           <Link

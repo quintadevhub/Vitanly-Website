@@ -1,11 +1,14 @@
 {
-  "name": "easydiet.in",
+  "name": "vitanly",
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/build-pages.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

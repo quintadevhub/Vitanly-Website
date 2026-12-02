@@ -11,12 +11,13 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 
-import heroImage from "../assets/hero.png";
+import heroImage from "../assets/hero.webp";
 
 // import PhilosophyIntro from "../sections/PhilosophyIntro";
 import ProgramsIntro from "../sections/ProgramsIntro";
 import HowItWorksIntro from "../sections/HowItWorksIntro";
-import WhyEasyDiet from "../sections/WhyEasyDiet";
+import WhyVitanly from "../sections/WhyVitanly";
+import NameMeaning from "../sections/NameMeaning";
 import TestimonialsIntro from "../sections/TestimonialsIntro";
 import GuidesIntro from "../sections/GuidesIntro";
 import FAQIntro from "../sections/FAQIntro";
@@ -214,7 +215,7 @@ export default function Home() {
                 {/* Image frame */}
                 <div className="relative mx-auto aspect-[4/3] w-full max-w-[500px] overflow-hidden rounded-[30px] border border-white/70 bg-[#B8D9A6]/20 shadow-[0_25px_70px_rgba(23,53,42,0.13)] sm:aspect-[5/4] sm:rounded-[42px] lg:aspect-[4/5] lg:max-w-[500px] xl:max-w-[540px]">
                   <img
-                    src="/images/hero-positive.png"
+                    src="/images/hero-positive.webp"
                     alt="A joyful healthy lifestyle with fresh nutritious food"
                     loading="eager"
                     fetchPriority="high"
@@ -321,7 +322,7 @@ export default function Home() {
         <div className="pointer-events-none absolute bottom-4 left-5 right-5 z-10 flex items-end justify-between sm:bottom-6 sm:left-8 sm:right-8 lg:left-14 lg:right-14">
           <div>
             <p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#075B32]/65">
-              EasyDiet.in
+              VITANLY
             </p>
             <p className="mt-1 text-[10px] text-[#17352A]/60 sm:text-xs">
               Nutrition made personal.
@@ -348,8 +349,11 @@ export default function Home() {
       {/* HOW IT WORKS */}
       <HowItWorksIntro />
 
-      {/* WHY EASYDIET */}
-      <WhyEasyDiet />
+      {/* WHY VITANLY */}
+      <WhyVitanly />
+
+      {/* MEANING OF THE NAME */}
+      <NameMeaning />
 
       {/* CUSTOMER REVIEWS — separate section */}
 <CustomerReviews />

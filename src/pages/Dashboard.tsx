@@ -99,18 +99,18 @@ export default function Dashboard() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F7F4EC] text-[#17352A]">
-        Loading your EasyDiet dashboard...
+        Loading your VITANLY dashboard...
       </div>
     );
   }
 
   return (
-    <section className="min-h-screen bg-[#F7F4EC] px-5 py-10 text-[#17352A] md:px-10">
+    <section className="min-h-screen bg-[#F7F4EC] px-5 pb-16 pt-32 text-[#17352A] md:px-10 md:pt-40">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#075B32]">
-              YOUR EASYDIET SPACE
+              YOUR VITANLY SPACE
             </p>
             <h1 className="mt-3 text-3xl font-semibold md:text-5xl">
               Welcome back, {name}
@@ -184,7 +184,7 @@ export default function Dashboard() {
                 Your personalized plan is being prepared
               </h3>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-[#17352A]/65">
-                Once the EasyDiet team reviews your assessment and
+                Once the VITANLY team reviews your assessment and
                 publishes your plan, it will appear here.
               </p>
             </div>
@@ -227,7 +227,7 @@ export default function Dashboard() {
         </section>
 
         <p className="mt-8 text-xs leading-6 text-[#17352A]/50">
-          EasyDiet provides nutrition planning support and does not
+          VITANLY provides nutrition planning support and does not
           replace professional medical care. If you have a medical
           condition, consult a qualified healthcare professional.
         </p>

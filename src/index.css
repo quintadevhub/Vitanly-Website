@@ -1,42 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  font-family: Inter, Arial, sans-serif;
+/* Kept in the base layer so Tailwind utilities (e.g. text-white on a link) can override it. */
+@layer base {
+  :root {
+    font-family: Inter, Arial, sans-serif;
 
-  color: #17352A;
-  background: #F7F4EC;
+    color: #17352A;
+    background: #F7F4EC;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+  }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  background: #F7F4EC;
-}
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: #F7F4EC;
+  }
 
-* {
-  box-sizing: border-box;
-}
+  * {
+    box-sizing: border-box;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
 
-::selection {
-  background: #075B32;
-  color: #ffffff;
+  ::selection {
+    background: #075B32;
+    color: #ffffff;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }

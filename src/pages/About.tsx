@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import NameMeaning from "../sections/NameMeaning";
+
 const values = [
   {
     icon: Heart,
@@ -71,7 +73,7 @@ export default function About() {
   return (
     <div className="overflow-hidden bg-[#F7F4EC] text-[#17352A]">
       {/* HERO */}
-      <section className="relative px-5 pb-20 pt-16 sm:px-8 md:pb-28 md:pt-24 lg:px-14">
+      <section className="relative px-5 pb-20 pt-32 sm:px-8 md:pb-28 md:pt-44 lg:px-14">
         <div className="absolute right-[-120px] top-[-100px] h-[360px] w-[360px] rounded-full bg-[#CBE5BA]/35 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
@@ -82,7 +84,7 @@ export default function About() {
           >
             <p className="mb-7 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#075B32]">
               <span className="h-px w-9 bg-[#075B32]" />
-              The story behind EasyDiet
+              The story behind VITANLY
             </p>
 
             <h1 className="max-w-2xl text-5xl font-light leading-[1.08] tracking-[-0.065em] sm:text-6xl md:text-7xl lg:text-[84px]">
@@ -96,7 +98,7 @@ export default function About() {
             </h1>
 
             <p className="mt-8 max-w-lg text-sm leading-8 text-[#17352A]/65 md:text-base">
-              At EasyDiet, we believe that eating well should feel achievable,
+              At VITANLY, we believe that eating well should feel achievable,
               personal and enjoyable. Our goal is to help make healthier
               choices a natural part of your everyday life.
             </p>
@@ -133,9 +135,9 @@ export default function About() {
 
             <div className="relative overflow-hidden rounded-[48%_48%_8px_8px] bg-[#E7EAD9]">
               <img
-                src="/logo/easydiet-hero.png"
-                alt="EasyDiet healthy lifestyle"
-                className="aspect-[4/4.7] h-full w-full object-cover"
+                src="/images/hero-positive.webp"
+                alt="A joyful healthy lifestyle with fresh, nutritious food"
+                className="aspect-[4/4.7] h-full w-full object-cover object-[74%_center]"
               />
             </div>
 
@@ -180,12 +182,14 @@ export default function About() {
             <p className="mt-7 max-w-2xl text-sm leading-8 text-white/65 md:text-base">
               We want to make the journey towards better health feel less
               complicated. By focusing on balanced food choices and practical
-              routines, EasyDiet aims to make nutrition easier to understand
+              routines, VITANLY aims to make nutrition easier to understand
               and healthier habits easier to maintain.
             </p>
           </div>
         </motion.div>
       </section>
+
+      <NameMeaning />
 
       {/* OUR PHILOSOPHY */}
       <section className="px-5 py-20 sm:px-8 md:py-28 lg:px-14">
@@ -228,7 +232,7 @@ export default function About() {
                       <Icon size={20} strokeWidth={1.5} />
                     </div>
 
-                    <span className="text-xs tracking-widest text-[#17352A]/35">
+                    <span className="text-xs tracking-widest text-[#17352A]/60">
                       {value.number}
                     </span>
                   </div>
@@ -274,7 +278,7 @@ export default function About() {
                 className="flex flex-col rounded-3xl border border-[#17352A]/10 bg-[#F7F4EC] p-7 sm:p-8"
               >
                 <span className="text-xs text-[#075B32]">
-                  0{index + 1} / EasyDiet
+                  0{index + 1} / VITANLY
                 </span>
 
                 <h3 className="mt-8 text-2xl font-light tracking-tight">
@@ -303,7 +307,7 @@ export default function About() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 rounded-[32px] bg-[#E7EDE0] p-7 sm:p-10 md:grid-cols-[1fr_auto] md:p-14">
           <div>
             <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#075B32]">
-              The EasyDiet difference
+              The VITANLY difference
             </p>
 
             <h2 className="max-w-2xl text-3xl font-light leading-tight tracking-[-0.045em] sm:text-4xl md:text-5xl">
@@ -336,6 +340,41 @@ export default function About() {
         </div>
       </section>
 
+      {/* PARENT COMPANY */}
+      <section id="quintadev" className="px-5 pb-20 sm:px-8 md:pb-24 lg:px-14">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 rounded-[32px] bg-[#102A20] p-7 text-white sm:p-10 md:grid-cols-[auto_1fr_auto] md:gap-12 md:p-14">
+          <img
+            src="/logo/quintadev-mark.png"
+            alt="QuintaDev"
+            className="h-24 w-auto"
+          />
+
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#B8D9A6]">
+              Our parent company
+            </p>
+            <h2 className="mt-4 text-3xl font-light tracking-[-0.045em] sm:text-4xl">
+              VITANLY is a QuintaDev venture.
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70 md:text-base">
+              QuintaDev is an AI-first technology company working across
+              websites, automation, custom software and digital growth.
+              VITANLY is its nutrition and wellness brand.
+            </p>
+          </div>
+
+          <a
+            href="https://quintadev.in"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex w-fit items-center gap-3 rounded-full border border-white/25 px-6 py-4 text-xs font-semibold text-white transition hover:bg-white hover:text-[#17352A]"
+          >
+            Visit QuintaDev
+            <ArrowRight size={15} />
+          </a>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="px-5 pb-20 sm:px-8 md:pb-28 lg:px-14">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-[#075B32] px-7 py-14 text-center text-white sm:px-12 md:py-20">
@@ -364,44 +403,12 @@ export default function About() {
               to="/contact"
               className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#F7F4EC] px-7 py-4 text-xs font-semibold text-[#17352A] transition hover:bg-[#CBE5BA]"
             >
-              Get started with EasyDiet
+              Get started with VITANLY
               <ArrowRight size={15} />
             </Link>
           </div>
         </div>
       </section>
-
-      {/* FOOTER */}
-      <footer className="border-t border-[#17352A]/10 px-5 py-8 sm:px-8 lg:px-14">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <Link to="/" className="inline-flex items-center">
-            <img
-              src="/logo/easydiet-logo.png"
-              alt="EasyDiet"
-              className="h-9 w-auto object-contain"
-            />
-          </Link>
-
-          <p className="text-xs leading-6 text-[#17352A]/50">
-            Better food for a better life.
-          </p>
-
-          <div className="flex flex-wrap gap-x-5 gap-y-3 text-xs text-[#17352A]/65">
-            <Link to="/philosophy" className="hover:text-[#075B32]">
-              Philosophy
-            </Link>
-            <Link to="/guides" className="hover:text-[#075B32]">
-              Guides
-            </Link>
-            <Link to="/faq" className="hover:text-[#075B32]">
-              FAQs
-            </Link>
-            <Link to="/contact" className="hover:text-[#075B32]">
-              Contact
-            </Link>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
+import { friendlyError } from "../lib/errors";
 
 type Assessment = {
   full_name: string;
@@ -199,11 +200,7 @@ export default function HealthAssessment() {
 
       navigate("/dashboard", { replace: true });
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to save your assessment. Please try again."
-      );
+      setError(friendlyError(err, "Unable to save your assessment. Please try again."));
     } finally {
       setSaving(false);
     }
@@ -233,10 +230,10 @@ export default function HealthAssessment() {
   }
 
   return (
-    <section className="min-h-screen bg-[#F7F4EC] px-4 py-12 sm:px-6">
+    <section className="min-h-screen bg-[#F7F4EC] px-4 pb-16 pt-32 sm:px-6 md:pt-40">
       <div className="mx-auto max-w-3xl">
         <Link to="/" className="text-sm font-semibold text-[#075B32]">
-          easydiet.in
+          VITANLY
         </Link>
 
         <div className="mt-8 rounded-3xl border border-white bg-white p-6 shadow-sm sm:p-10">
@@ -249,7 +246,7 @@ export default function HealthAssessment() {
           </h1>
 
           <p className="mt-3 text-sm leading-6 text-[#17352A]/60">
-            Tell us about your goals and routine so EasyDiet can better
+            Tell us about your goals and routine so VITANLY can better
             understand your nutrition needs.
           </p>
 
