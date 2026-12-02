@@ -84,10 +84,10 @@ export default function PhilosophyIntro() {
               </p>
             </motion.div>
 
-            <div className="mt-8 overflow-hidden">
+            <div className="mt-8 pb-2">
               <motion.h1
-                initial={{ y: "100%" }}
-                animate={{ y: 0 }}
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: 1,
                   ease: [0.76, 0, 0.24, 1],
@@ -177,11 +177,11 @@ export default function PhilosophyIntro() {
                 />
 
                 <p className="mt-9 text-4xl font-medium tracking-[-0.04em] md:text-5xl">
-                  Better Food
+                  Life,
                 </p>
 
                 <p className="mt-1 text-4xl font-medium italic tracking-[-0.04em] text-[#CBE5BA] md:text-5xl">
-                  Healthy Life
+                  Well Nourished
                 </p>
 
                 <div className="mt-9 h-px w-14 bg-white/25" />
@@ -196,7 +196,7 @@ export default function PhilosophyIntro() {
               <div className="absolute bottom-7 left-7 right-7 flex items-center justify-between border-t border-white/15 pt-5 text-[10px] uppercase tracking-[0.2em] text-white/45">
                 <span>Nutrition</span>
                 <span>Wellness</span>
-                <span>EasyDiet</span>
+                <span>VITANLY</span>
               </div>
             </div>
           </motion.div>
@@ -222,17 +222,17 @@ export default function PhilosophyIntro() {
               transition={{ duration: 0.7 }}
             >
               <p className="text-[12px] font-semibold uppercase tracking-[0.28em] text-[#075B32]">
-                The EasyDiet Approach
+                The VITANLY Approach
               </p>
 
               <div className="mt-6 hidden h-24 w-px bg-[#075B32]/20 lg:block" />
             </motion.div>
 
             <div>
-              <div className="overflow-hidden">
+              <div className="pb-2">
                 <motion.h2
-                  initial={{ y: "100%" }}
-                  whileInView={{ y: 0 }}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{
                     duration: 1,
@@ -323,7 +323,7 @@ export default function PhilosophyIntro() {
             <h2 className="max-w-5xl text-4xl font-light leading-[1.02] tracking-[-0.04em] md:text-6xl lg:text-7xl">
               Four principles behind every{" "}
               <span className="font-normal italic text-[#B8D9A6]">
-                EasyDiet plan.
+                VITANLY plan.
               </span>
             </h2>
           </div>
@@ -539,7 +539,7 @@ export default function PhilosophyIntro() {
 
             <div>
               <p className="text-lg leading-8 text-[#17352A]/70">
-                Your nutrition journey is personal. That's why EasyDiet starts
+                Your nutrition journey is personal. That's why VITANLY starts
                 by understanding you — your goals, preferences, habits and
                 everyday routine — before recommending a path forward.
               </p>
@@ -573,7 +573,7 @@ export default function PhilosophyIntro() {
             viewport={{ once: true }}
             className="text-[12px] font-semibold uppercase tracking-[0.28em] text-[#B8D9A6]"
           >
-            Better Food — Healthy Life
+            Life, Well Nourished
           </motion.p>
 
           <motion.blockquote
@@ -593,7 +593,7 @@ export default function PhilosophyIntro() {
           <div className="mx-auto mt-12 h-px w-16 bg-white/30" />
 
           <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-white/45">
-            The EasyDiet philosophy
+            The VITANLY philosophy
           </p>
         </div>
       </section>
@@ -629,7 +629,7 @@ export default function PhilosophyIntro() {
 
                 <p className="mt-7 max-w-2xl text-lg leading-8 text-white/55">
                   Tell us a little about yourself and your goals. Start your
-                  EasyDiet journey with a nutrition approach designed around
+                  VITANLY journey with a nutrition approach designed around
                   you.
                 </p>
               </div>

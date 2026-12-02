@@ -44,7 +44,7 @@ export default function FinalCTA() {
           >
             <span className="inline-flex items-center gap-3 rounded-full border border-[#075B32]/15 bg-white/70 px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#075B32]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#75A85C]" />
-              The People Behind EasyDiet
+              The People Behind VITANLY
             </span>
 
             <h2 className="mt-6 text-4xl font-light leading-tight tracking-[-0.045em] text-[#17352A] md:text-6xl">
@@ -64,7 +64,7 @@ export default function FinalCTA() {
 
           {/* Founder profile cards */}
           <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-10">
-            {/* FOUNDER & CEO */}
+            {/* FOUNDER */}
             <motion.article
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -75,8 +75,8 @@ export default function FinalCTA() {
               {/* Founder photo */}
               <div className="relative h-[350px] overflow-hidden bg-[#E9E4D8] sm:h-[410px]">
                 <img
-                  src="/images/ankit-founder.png"
-                  alt="Mr Ankit, Founder and CEO of EasyDiet"
+                  src="/images/arshad-founder.jpg"
+                  alt="Arshad Ashrafi, Founder of VITANLY"
                   loading="lazy"
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
@@ -106,11 +106,18 @@ export default function FinalCTA() {
               {/* Founder details */}
               <div className="relative px-7 pb-8 pt-2 text-center sm:px-10 sm:pb-10">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#64845D]">
-                  Founder &amp; CEO
+                  Founder
                 </p>
 
                 <h3 className="mt-3 text-3xl font-medium tracking-tight text-[#17352A] sm:text-4xl">
-                  Mr Ankit
+                  <a
+                    href="https://quintadev.in/team/arshad-ashrafi"
+                    target="_blank"
+                    rel="noopener"
+                    className="underline decoration-[#B8D9A6] decoration-2 underline-offset-[6px] transition-colors hover:text-[#075B32] hover:decoration-[#075B32] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#075B32]"
+                  >
+                    Arshad Ashrafi
+                  </a>
                 </h3>
 
                 <div className="mx-auto mt-5 flex items-center justify-center gap-2">
@@ -142,7 +149,7 @@ export default function FinalCTA() {
               <div className="relative h-[350px] overflow-hidden bg-[#E9E4D8] sm:h-[410px]">
                 <img
                   src="/images/shivam-cofounder.jpeg"
-                  alt="Shivam Chandra, Co-Founder of EasyDiet"
+                  alt="Shivam Chandra, Co-Founder of VITANLY"
                   loading="lazy"
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
@@ -186,7 +193,7 @@ export default function FinalCTA() {
                 </div>
 
                 <p className="mx-auto mt-5 max-w-xs text-sm leading-7 text-[#17352A]/65">
-                  Helping shape the EasyDiet experience around
+                  Helping shape the VITANLY experience around
                   everyday needs and healthier habits.
                 </p>
 
@@ -251,10 +258,10 @@ export default function FinalCTA() {
             {/* CTA content */}
             <div>
               {/* Heading */}
-              <div className="overflow-hidden">
+              <div className="pb-2">
                 <motion.h2
-                  initial={{ y: "100%" }}
-                  whileInView={{ y: 0 }}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{
                     duration: 1,
@@ -323,7 +330,7 @@ export default function FinalCTA() {
 
                 {/* WhatsApp */}
                 <a
-                  href="https://wa.me/918923161712"
+                  href="https://wa.me/919792642193"
                   target="_blank"
                   rel="noreferrer"
                   className="group inline-flex w-fit items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/75 transition-colors duration-300 hover:text-[#CBE5BA]"
@@ -341,13 +348,13 @@ export default function FinalCTA() {
 
                 {/* Business email */}
                 <a
-                  href="mailto:info@easydiet.in"
+                  href="mailto:info@vitanly.in"
                   className="group inline-flex w-fit items-center gap-3 text-[11px] font-semibold text-white/75 transition-colors duration-300 hover:text-[#CBE5BA]"
                 >
                   <Mail size={17} strokeWidth={1.5} />
 
                   <span className="normal-case tracking-normal">
-                    info@easydiet.in
+                    info@vitanly.in
                   </span>
 
                   <ArrowUpRight

@@ -15,7 +15,7 @@ import { Link } from "react-router-dom";
 
 const faqCategories = [
   "All Questions",
-  "EasyDiet",
+  "VITANLY",
   "Diet Plans",
   "Weight Loss",
   "Weight Gain",
@@ -24,20 +24,20 @@ const faqCategories = [
 
 const faqs = [
   {
-    category: "EasyDiet",
-    question: "What is EasyDiet?",
+    category: "VITANLY",
+    question: "What is VITANLY?",
     answer:
-      "EasyDiet is a nutrition and healthy-lifestyle platform designed to help people explore balanced eating, practical food choices and healthier everyday habits. Our programs focus on supporting your individual goals through realistic lifestyle changes.",
+      "VITANLY is a nutrition and healthy-lifestyle platform designed to help people explore balanced eating, practical food choices and healthier everyday habits. Our programs focus on supporting your individual goals through realistic lifestyle changes.",
   },
   {
-    category: "EasyDiet",
-    question: "Who can use EasyDiet?",
+    category: "VITANLY",
+    question: "Who can use VITANLY?",
     answer:
       "People interested in improving their everyday eating habits or exploring nutrition support can learn more about our programs. Individual nutrition needs vary, and people with medical conditions or special dietary requirements should seek advice from a qualified healthcare professional.",
   },
   {
-    category: "EasyDiet",
-    question: "How do I contact EasyDiet?",
+    category: "VITANLY",
+    question: "How do I contact VITANLY?",
     answer:
       "You can contact our team through the WhatsApp button on this page to ask about available programs, explain your goals and discuss the next steps.",
   },
@@ -45,7 +45,7 @@ const faqs = [
     category: "Diet Plans",
     question: "How do I get started with a diet plan?",
     answer:
-      "Start by exploring the available programs and identifying your primary goal. You can then contact EasyDiet to discuss your needs and the available options. Any personalised recommendations should take your individual circumstances into account.",
+      "Start by exploring the available programs and identifying your primary goal. You can then contact VITANLY to discuss your needs and the available options. Any personalised recommendations should take your individual circumstances into account.",
   },
   {
     category: "Diet Plans",
@@ -69,7 +69,7 @@ const faqs = [
     category: "Weight Loss",
     question: "How quickly will I see weight-loss results?",
     answer:
-      "Results vary between individuals and depend on factors such as starting point, health, daily habits and consistency. EasyDiet does not guarantee a specific rate of weight loss. Sustainable progress is generally more useful than pursuing rapid changes.",
+      "Results vary between individuals and depend on factors such as starting point, health, daily habits and consistency. VITANLY does not guarantee a specific rate of weight loss. Sustainable progress is generally more useful than pursuing rapid changes.",
   },
   {
     category: "Weight Loss",
@@ -103,7 +103,7 @@ const faqs = [
   },
   {
     category: "Healthy Lifestyle",
-    question: "Can I use EasyDiet resources alongside my existing routine?",
+    question: "Can I use VITANLY resources alongside my existing routine?",
     answer:
       "Our general nutrition guides and resources are intended to help you learn and organise everyday habits. Choose the information that fits your circumstances, and consult a qualified professional when you need individual medical or nutrition advice.",
   },
@@ -146,7 +146,7 @@ export default function FAQ() {
 
   const contactWhatsApp = () => {
     window.open(
-      "https://wa.me/918923161712?text=Hi%20EasyDiet%2C%20I%20have%20a%20question%20about%20your%20nutrition%20programs.",
+      "https://wa.me/919792642193?text=Hi%20VITANLY%2C%20I%20have%20a%20question%20about%20your%20nutrition%20programs.",
       "_blank",
       "noopener,noreferrer"
     );
@@ -176,7 +176,7 @@ export default function FAQ() {
               </h1>
 
               <p className="mt-8 max-w-xl text-lg leading-8 text-[#17352A]/70 md:text-xl">
-                Find answers to common questions about EasyDiet,
+                Find answers to common questions about VITANLY,
                 nutrition programs, weight management and
                 healthier everyday habits.
               </p>
@@ -206,7 +206,7 @@ export default function FAQ() {
                   </div>
 
                   <p className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-[#075B32]">
-                    The EasyDiet help centre
+                    The VITANLY help centre
                   </p>
 
                   <h2 className="mt-4 text-3xl font-medium leading-tight md:text-4xl">
@@ -375,7 +375,7 @@ export default function FAQ() {
         <div className="mx-auto max-w-[1400px]">
           <div className="mb-12 max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#075B32]">
-              Explore EasyDiet
+              Explore VITANLY
             </p>
 
             <h2 className="mt-5 text-4xl font-medium tracking-[-0.04em] md:text-5xl">
@@ -431,7 +431,7 @@ export default function FAQ() {
             </h2>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/60">
-              Contact EasyDiet to ask about our programs and
+              Contact VITANLY to ask about our programs and
               discuss the next steps for your nutrition journey.
             </p>
           </div>
@@ -463,7 +463,7 @@ export default function FAQ() {
           </Link>
 
           <span className="text-sm text-white/60">
-            EasyDiet — Better Food · Healthy Life
+            VITANLY — Life, Well Nourished
           </span>
         </div>
       </section>

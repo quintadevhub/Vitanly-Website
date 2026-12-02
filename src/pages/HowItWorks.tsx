@@ -64,9 +64,9 @@ const values = [
 
 const faqs = [
   {
-    question: "How do I get started with EasyDiet?",
+    question: "How do I get started with VITANLY?",
     answer:
-      "Start by contacting EasyDiet or using the Get My Diet Plan form. Share your goals, lifestyle and food preferences so the next steps can be discussed.",
+      "Start by contacting VITANLY or using the Get My Diet Plan form. Share your goals, lifestyle and food preferences so the next steps can be discussed.",
   },
   {
     question: "Will my nutrition plan be personalised?",
@@ -93,7 +93,7 @@ const faqs = [
 export default function HowItWorks() {
   const openWhatsApp = () => {
     window.open(
-      "https://wa.me/918923161712?text=Hi%20EasyDiet%2C%20I%20want%20to%20understand%20how%20your%20nutrition%20program%20works.",
+      "https://wa.me/919792642193?text=Hi%20VITANLY%2C%20I%20want%20to%20understand%20how%20your%20nutrition%20program%20works.",
       "_blank"
     );
   };
@@ -112,7 +112,7 @@ export default function HowItWorks() {
               transition={{ duration: 0.7 }}
             >
               <p className="mb-6 text-xs font-semibold uppercase tracking-[0.3em] text-[#075B32]">
-                How EasyDiet works
+                How VITANLY works
               </p>
 
               <h1 className="max-w-4xl text-5xl font-medium leading-[0.98] tracking-[-0.05em] sm:text-6xl md:text-7xl lg:text-[6.2rem]">
@@ -227,7 +227,7 @@ export default function HowItWorks() {
             </h2>
 
             <p className="mt-8 max-w-3xl text-lg leading-8 text-[#17352A]/65">
-              Getting started should not feel complicated. EasyDiet is built
+              Getting started should not feel complicated. VITANLY is built
               around understanding your goals, identifying practical nutrition
               choices and helping you create habits you can maintain over time.
             </p>
@@ -302,7 +302,7 @@ export default function HowItWorks() {
 
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#075B32]">
-                The EasyDiet approach
+                The VITANLY approach
               </p>
 
               <h2 className="mt-5 max-w-2xl text-4xl font-medium leading-tight tracking-[-0.04em] md:text-5xl lg:text-6xl">
@@ -321,7 +321,7 @@ export default function HowItWorks() {
                 onClick={openWhatsApp}
                 className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#075B32] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#064b2a]"
               >
-                Talk to EasyDiet
+                Talk to VITANLY
                 <MessageCircle size={18} />
               </button>
             </div>
@@ -516,7 +516,7 @@ export default function HowItWorks() {
           </Link>
 
           <span className="text-sm text-white/40">
-            EasyDiet — Better Food · Healthy Life
+            VITANLY — Life, Well Nourished
           </span>
 
         </div>

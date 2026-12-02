@@ -84,7 +84,7 @@ const faqs = [
   {
     question: "Are these resources free?",
     answer:
-      "The resource cards introduce the materials planned for the EasyDiet library. Availability and any applicable charges will be confirmed when the actual resource files are published.",
+      "The resource cards introduce the materials planned for the VITANLY library. Availability and any applicable charges will be confirmed when the actual resource files are published.",
   },
   {
     question: "Can these resources replace a personalised diet plan?",
@@ -97,9 +97,9 @@ const faqs = [
       "Start with your immediate need. Choose meal planning for organisation, the balanced plate guide for nutrition basics, or the habit tracker for building consistency.",
   },
   {
-    question: "Can I get help choosing an EasyDiet program?",
+    question: "Can I get help choosing a VITANLY program?",
     answer:
-      "Yes. Contact EasyDiet through WhatsApp to discuss your goals and the available weight-loss, weight-gain and healthy-lifestyle programs.",
+      "Yes. Contact VITANLY through WhatsApp to discuss your goals and the available weight-loss, weight-gain and healthy-lifestyle programs.",
   },
 ];
 
@@ -127,7 +127,7 @@ const programs = [
 export default function Resources() {
   const contactWhatsApp = () => {
     window.open(
-      "https://wa.me/918923161712?text=Hi%20EasyDiet%2C%20I%20would%20like%20to%20know%20more%20about%20your%20nutrition%20resources.",
+      "https://wa.me/919792642193?text=Hi%20VITANLY%2C%20I%20would%20like%20to%20know%20more%20about%20your%20nutrition%20resources.",
       "_blank",
       "noopener,noreferrer"
     );
@@ -145,7 +145,7 @@ export default function Resources() {
               transition={{ duration: 0.65 }}
             >
               <p className="mb-6 text-xs font-semibold uppercase tracking-[0.3em] text-[#075B32]">
-                The EasyDiet Resource Centre
+                The VITANLY Resource Centre
               </p>
 
               <h1 className="max-w-4xl text-5xl font-medium leading-[0.98] tracking-[-0.05em] sm:text-6xl md:text-7xl lg:text-[6rem]">
@@ -522,7 +522,7 @@ export default function Resources() {
             </h2>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/65">
-              Talk to EasyDiet about your nutrition goals and
+              Talk to VITANLY about your nutrition goals and
               explore the available programs.
             </p>
           </div>
@@ -533,7 +533,7 @@ export default function Resources() {
             className="inline-flex w-fit items-center gap-3 rounded-full bg-[#F7F4EC] px-7 py-4 text-sm font-semibold text-[#17352A] transition hover:bg-white"
           >
             <MessageCircle size={18} />
-            Talk to EasyDiet
+            Talk to VITANLY
             <ArrowRight size={18} />
           </button>
         </div>
@@ -554,7 +554,7 @@ export default function Resources() {
           </Link>
 
           <span className="text-sm text-white/40">
-            EasyDiet — Better Food · Healthy Life
+            VITANLY — Life, Well Nourished
           </span>
         </div>
       </section>

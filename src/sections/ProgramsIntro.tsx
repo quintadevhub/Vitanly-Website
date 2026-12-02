@@ -134,7 +134,7 @@ export default function ProgramsIntro() {
       if (error) {
         console.error("Failed to load diet packages:", error.message);
         setPackagesError(
-          "Plans abhi load nahi ho pa rahe. Please refresh karke try karein."
+          "Plans could not be loaded right now. Please refresh and try again."
         );
       } else {
         setPackages((data ?? []) as DietPackage[]);
@@ -158,7 +158,7 @@ export default function ProgramsIntro() {
         <div className="pointer-events-none absolute -bottom-48 -left-32 h-[450px] w-[450px] rounded-full bg-white/60 blur-[90px]" />
 
         <div className="pointer-events-none absolute right-[5%] top-[10%] hidden select-none font-serif text-[19rem] font-light leading-none tracking-[-0.1em] text-[#075B32]/[0.045] lg:block">
-          E
+          V
         </div>
 
         <div className="relative mx-auto w-full max-w-[1500px]">
@@ -169,13 +169,13 @@ export default function ProgramsIntro() {
             className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#075B32] md:text-xs"
           >
             <span className="h-px w-10 bg-[#075B32]" />
-            The EasyDiet Experience
+            The VITANLY Experience
           </motion.p>
 
-          <div className="mt-9 overflow-hidden pb-2">
+          <div className="mt-9 pb-2">
             <motion.h1
-              initial={{ y: "105%" }}
-              animate={{ y: 0 }}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 1.1,
                 ease: [0.76, 0, 0.24, 1],
@@ -256,7 +256,7 @@ export default function ProgramsIntro() {
               transition={{ delay: 0.15 }}
               className="mt-8 max-w-2xl text-base leading-8 text-[#17352A]/65 md:text-lg md:leading-9"
             >
-              Every EasyDiet program is designed to make nutrition simpler,
+              Every VITANLY program is designed to make nutrition simpler,
               more practical and easier to sustain. No unnecessary complexity.
               Just a thoughtful approach built around you.
             </motion.p>
@@ -360,7 +360,7 @@ export default function ProgramsIntro() {
             <div className="max-w-3xl">
               <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.27em] text-[#075B32]">
                 <span className="h-px w-9 bg-[#075B32]" />
-                EasyDiet memberships
+                VITANLY memberships
               </p>
 
               <h2 className="mt-6 text-4xl font-light leading-[0.98] tracking-[-0.06em] sm:text-5xl md:text-7xl">
@@ -471,8 +471,12 @@ export default function ProgramsIntro() {
                         duration: 0.5,
                         delay: index * 0.1,
                       }}
-                      onMouseEnter={() => setExpandedPlan(plan.id)}
-                      onMouseLeave={() => setExpandedPlan(null)}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType === "mouse") setExpandedPlan(plan.id);
+                      }}
+                      onPointerLeave={(event) => {
+                        if (event.pointerType === "mouse") setExpandedPlan(null);
+                      }}
                       className={`group relative overflow-hidden rounded-[28px] border p-6 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-2xl md:p-7 ${
                         isPopular
                           ? "border-[#075B32] bg-[#17352A] text-white shadow-xl shadow-[#17352A]/15"
@@ -486,7 +490,11 @@ export default function ProgramsIntro() {
                       )}
 
                       {/* Always visible */}
-                      <div className="flex items-center justify-between gap-3">
+                      <div
+                        className={`flex items-center justify-between gap-3 ${
+                          isPopular ? "pt-4" : ""
+                        }`}
+                      >
                         <span
                           className={`flex h-11 w-11 items-center justify-center rounded-2xl ${
                             isPopular
@@ -498,7 +506,7 @@ export default function ProgramsIntro() {
                         </span>
 
                         {hasDiscount && (
-                          <span className="rounded-full bg-[#F28A16] px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-wider text-white">
+                          <span className="rounded-full bg-[#F28A16] px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-wider text-[#17352A]">
                             Save {discount}%
                           </span>
                         )}
@@ -525,8 +533,8 @@ export default function ProgramsIntro() {
                           <span
                             className={`text-sm line-through ${
                               isPopular
-                                ? "text-white/40"
-                                : "text-[#17352A]/40"
+                                ? "text-white/65"
+                                : "text-[#17352A]/65"
                             }`}
                           >
                             {formatINR(originalPrice)}
@@ -663,9 +671,9 @@ export default function ProgramsIntro() {
               </div>
             )}
 
-          <p className="mt-9 text-center text-xs leading-5 text-[#17352A]/45">
-            Nutrition needs differ from person to person. Plans and prices
-            shown here are loaded from EasyDiet&apos;s package database.
+          <p className="mt-9 text-center text-xs leading-5 text-[#17352A]/70">
+            Nutrition needs differ from person to person. Your plan is
+            personalised after your health assessment.
           </p>
         </div>
       </section>
@@ -732,7 +740,7 @@ export default function ProgramsIntro() {
           <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.27em] text-[#075B32]">
-                The EasyDiet approach
+                The VITANLY approach
               </p>
 
               <h2 className="mt-7 text-4xl font-light leading-[1.02] tracking-[-0.05em] md:text-6xl">
@@ -770,13 +778,13 @@ export default function ProgramsIntro() {
         </div>
       </section>
 
-      {/* WHY EASYDIET */}
+      {/* WHY VITANLY */}
       <section className="bg-[#CBE5BA] px-6 py-24 md:px-10 md:py-32 lg:px-16 lg:py-40">
         <div className="mx-auto max-w-[1500px]">
           <div className="grid items-end gap-12 lg:grid-cols-[1fr_0.75fr]">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.27em] text-[#075B32]">
-                Why EasyDiet
+                Why VITANLY
               </p>
 
               <h2 className="mt-7 max-w-5xl text-4xl font-light leading-[0.98] tracking-[-0.055em] md:text-6xl lg:text-7xl">
@@ -797,7 +805,7 @@ export default function ProgramsIntro() {
 
               <p className="mt-7 text-base leading-8 text-[#17352A]/70 md:text-lg">
                 We want nutrition to feel clear, practical and achievable.
-                Instead of making food complicated, EasyDiet helps you
+                Instead of making food complicated, VITANLY helps you
                 understand what works for you and why.
               </p>
 

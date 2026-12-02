@@ -36,7 +36,7 @@ export default function Contact() {
               Your goals.
               <br />
               <span className="font-serif italic text-[#075B32]">
-                Your EasyDiet.
+                Your VITANLY.
               </span>
             </h1>
 
@@ -60,7 +60,7 @@ export default function Contact() {
               </button>
 
               <a
-                href="https://wa.me/918923161712"
+                href="https://wa.me/919792642193"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-[#17352A]/15 px-6 py-4 text-xs font-semibold transition hover:border-[#075B32] hover:text-[#075B32]"
@@ -148,10 +148,10 @@ export default function Contact() {
             </p>
             <h3 className="mt-3 text-xl font-light">Chat on WhatsApp</h3>
             <p className="mt-3 text-sm leading-7 text-[#17352A]/60">
-              Reach EasyDiet directly through WhatsApp for an initial inquiry.
+              Reach VITANLY directly through WhatsApp for an initial inquiry.
             </p>
             <a
-              href="https://wa.me/918923161712"
+              href="https://wa.me/919792642193"
               target="_blank"
               rel="noreferrer"
               className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#075B32]"
@@ -164,7 +164,7 @@ export default function Contact() {
 
       <section className="px-6 py-16 text-center md:px-12 md:py-20">
         <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#075B32]">
-          Explore EasyDiet
+          Explore VITANLY
         </p>
 
         <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-light tracking-[-0.04em] sm:text-4xl">

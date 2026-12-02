@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
+import { friendlyError } from "../lib/errors";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -57,11 +58,7 @@ export default function Login() {
         navigate("/health-assessment", { replace: true });
       }
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to log in. Please try again."
-      );
+      setError(friendlyError(err, "Unable to log in. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -83,7 +80,7 @@ export default function Login() {
     try {
       const { error: resetError } =
         await supabase.auth.resetPasswordForEmail(normalizedEmail, {
-          redirectTo: `${window.location.origin}/login`,
+          redirectTo: `${window.location.origin}/reset-password`,
         });
 
       if (resetError) throw resetError;
@@ -92,11 +89,7 @@ export default function Login() {
         "If the address is registered, a password reset email will be sent."
       );
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to request a password reset."
-      );
+      setError(friendlyError(err, "Unable to request a password reset."));
     } finally {
       setLoading(false);
     }
@@ -106,11 +99,11 @@ export default function Login() {
     "w-full rounded-xl border border-[#17352A]/15 bg-white px-4 py-3.5 text-sm text-[#17352A] outline-none transition placeholder:text-gray-400 focus:border-[#075B32] focus:ring-2 focus:ring-[#075B32]/10";
 
   return (
-    <section className="flex min-h-screen items-center justify-center bg-[#F7F4EC] px-4 py-12">
+    <section className="flex min-h-screen items-center justify-center bg-[#F7F4EC] px-4 pb-16 pt-32 md:pt-40">
       <div className="grid w-full max-w-5xl overflow-hidden rounded-[2rem] border border-white bg-white shadow-xl md:grid-cols-2">
         <div className="hidden flex-col justify-between bg-[#075B32] p-10 text-white md:flex lg:p-12">
           <Link to="/" className="text-lg font-semibold tracking-wide">
-            easydiet.in
+            VITANLY
           </Link>
 
           <div className="py-12">
@@ -131,13 +124,13 @@ export default function Login() {
           </div>
 
           <p className="text-xs text-white/50">
-            Healthy Eating Made Easy
+            Life, Well Nourished
           </p>
         </div>
 
         <div className="p-6 sm:p-10 lg:p-12">
           <Link to="/" className="text-sm font-semibold text-[#075B32] md:hidden">
-            easydiet.in
+            VITANLY
           </Link>
 
           <div className="mt-6 md:mt-0">
@@ -150,7 +143,7 @@ export default function Login() {
             </h2>
 
             <p className="mt-3 text-sm leading-6 text-[#17352A]/60">
-              Log in to continue your EasyDiet journey.
+              Log in to continue your VITANLY journey.
             </p>
           </div>
 
@@ -215,7 +208,7 @@ export default function Login() {
               disabled={loading}
               className="w-full rounded-xl bg-[#075B32] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#064526] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {loading ? "Checking your account..." : "Login to EasyDiet"}
+              {loading ? "Checking your account..." : "Login to VITANLY"}
             </button>
           </form>
 

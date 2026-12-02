@@ -5,7 +5,7 @@ import {
   Check,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface DietPlanFormProps {
   open: boolean;
@@ -47,6 +47,29 @@ const steps = [
   "Lifestyle",
 ];
 
+function validateStep(step: number, data: FormData) {
+  if (step === 0) {
+    if (data.name.trim().length < 2) return "Please enter your full name.";
+    const age = Number(data.age);
+    if (!data.age || !Number.isFinite(age) || age < 1 || age > 120) {
+      return "Please enter a valid age.";
+    }
+  }
+
+  if (step === 1) {
+    if (data.mobile.replace(/\D/g, "").length < 10) {
+      return "Please enter a valid mobile number.";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
+      return "Please enter a valid email address.";
+    }
+  }
+
+  if (step === 2 && !data.goal) return "Please choose your goal.";
+
+  return "";
+}
+
 export default function DietPlanForm({
   open,
   onClose,
@@ -56,11 +79,24 @@ export default function DietPlanForm({
     useState<FormData>(initialData);
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [stepError, setStepError] = useState("");
+
+  // Lock the page behind the form while it is open
+  useEffect(() => {
+    if (!open) return;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   const updateField = (
     field: keyof FormData,
     value: string,
   ) => {
+    setStepError("");
     setFormData((current) => ({
       ...current,
       [field]: value,
@@ -68,12 +104,18 @@ export default function DietPlanForm({
   };
 
   const nextStep = () => {
+    const problem = validateStep(step, formData);
+    setStepError(problem);
+    if (problem) return;
+
     if (step < steps.length - 1) {
       setStep((current) => current + 1);
     }
   };
 
   const previousStep = () => {
+    setStepError("");
+
     if (step > 0) {
       setStep((current) => current - 1);
     }
@@ -115,14 +157,22 @@ export default function DietPlanForm({
 
       formBody.append(
         "source",
-        "EasyDiet Website",
+        "VITANLY Website",
       );
 
-      await fetch(sheetUrl, {
+      // The Apps Script allows cross-origin reads, so check its reply and
+      // only show "submitted" when the sheet actually accepted the entry.
+      const response = await fetch(sheetUrl, {
         method: "POST",
-        mode: "no-cors",
         body: formBody,
       });
+      const reply = await response.text();
+
+      if (!response.ok || /error|exception/i.test(reply)) {
+        throw new Error(
+          `Sheet rejected the enquiry (${response.status}): ${reply.slice(0, 200)}`,
+        );
+      }
 
       setSubmitted(true);
     } catch (error) {
@@ -132,7 +182,7 @@ export default function DietPlanForm({
       );
 
       alert(
-        "Something went wrong while submitting your enquiry. Please try again.",
+        "Something went wrong while submitting your enquiry. Please try again, or email us at info@vitanly.in.",
       );
     } finally {
       setSaving(false);
@@ -144,8 +194,21 @@ export default function DietPlanForm({
     setFormData(initialData);
     setSubmitted(false);
     setSaving(false);
+    setStepError("");
     onClose();
   };
+
+  // Escape closes the form (but not while it is sending)
+  useEffect(() => {
+    if (!open) return;
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !saving) closeForm();
+    };
+    window.addEventListener("keydown", onKey);
+
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   return (
     <AnimatePresence>
@@ -190,7 +253,7 @@ export default function DietPlanForm({
             <div className="flex items-center justify-between border-b border-[#17352A]/10 px-6 py-5 md:px-8">
               <div>
                 <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-[#075B32]">
-                  EasyDiet
+                  VITANLY
                 </p>
 
                 <p className="mt-1 text-sm text-[#17352A]/50">
@@ -201,6 +264,7 @@ export default function DietPlanForm({
               <button
                 type="button"
                 onClick={closeForm}
+                aria-label="Close form"
                 className="flex h-10 w-10 items-center justify-center rounded-full text-[#17352A]/60 transition-colors hover:bg-[#075B32] hover:text-white"
               >
                 <X size={19} strokeWidth={1.4} />
@@ -564,6 +628,12 @@ export default function DietPlanForm({
                     </motion.div>
                   )}
                 </AnimatePresence>
+
+                {stepError && (
+                  <p role="alert" className="mt-6 text-sm text-red-700">
+                    {stepError}
+                  </p>
+                )}
 
                 {/* BUTTONS */}
 

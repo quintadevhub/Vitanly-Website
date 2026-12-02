@@ -1,8 +1,12 @@
 
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 
+import { MotionConfig } from "framer-motion";
+
+import Footer from "./components/Footer";
 import Header from "./components/Header";
 import PageLoader from "./components/PageLoader";
+import RouteEffects from "./components/RouteEffects";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -16,6 +20,7 @@ import Resources from "./pages/Resources";
 import FAQ from "./pages/FAQ";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
+import ResetPassword from "./pages/ResetPassword";
 import HealthAssessment from "./pages/HealthAssessment";
 import Dashboard from "./pages/Dashboard";
 import AdminDashboard from "./pages/AdminDashboard";
@@ -26,9 +31,11 @@ import Programs from "./sections/ProgramsIntro";
 function PlaceholderPage({
   title,
   eyebrow,
+  text,
 }: {
   title: string;
   eyebrow: string;
+  text: string;
 }) {
   return (
     <section className="flex min-h-screen items-center justify-center bg-[#F7F4EC] px-6">
@@ -42,9 +49,15 @@ function PlaceholderPage({
         </h1>
 
         <p className="mx-auto mt-6 max-w-lg text-sm leading-7 text-[#17352A]/55">
-          This page is currently being designed for the new EasyDiet
-          experience.
+          {text}
         </p>
+
+        <Link
+          to="/"
+          className="mt-8 inline-flex rounded-full bg-[#075B32] px-7 py-4 text-xs font-semibold text-white transition-colors hover:bg-[#064927]"
+        >
+          Back to home
+        </Link>
       </div>
     </section>
   );
@@ -52,7 +65,9 @@ function PlaceholderPage({
 
 function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <BrowserRouter>
+      <RouteEffects />
       <PageLoader />
 
       <div className="min-h-screen bg-[#F7F4EC] text-[#17352A]">
@@ -96,6 +111,7 @@ function App() {
             {/* Authentication */}
             <Route path="/signup" element={<Signup />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
 
             {/* Health assessment */}
             <Route
@@ -116,6 +132,7 @@ function App() {
                 <PlaceholderPage
                   eyebrow="Legal"
                   title="Privacy Policy"
+                  text="Our privacy policy is being prepared. For any question about your data, write to info@vitanly.in."
                 />
               }
             />
@@ -127,6 +144,7 @@ function App() {
                 <PlaceholderPage
                   eyebrow="Legal"
                   title="Terms & Conditions"
+                  text="Our terms are being prepared. For any question, write to info@vitanly.in."
                 />
               }
             />
@@ -138,13 +156,17 @@ function App() {
                 <PlaceholderPage
                   eyebrow="404"
                   title="Page Not Found"
+                  text="The page you are looking for does not exist or has moved."
                 />
               }
             />
           </Routes>
         </main>
+
+        <Footer />
       </div>
     </BrowserRouter>
+    </MotionConfig>
   );
 }
 

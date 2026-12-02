@@ -91,7 +91,7 @@ export default function CustomerReviews() {
           <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#075B32]/15 bg-white/50 px-5 py-2.5 backdrop-blur-md">
             <Sparkles size={14} className="text-[#946F35]" />
             <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-[#075B32] sm:text-[10px]">
-              The EasyDiet Experience
+              The VITANLY Experience
             </span>
           </div>
 
@@ -164,7 +164,7 @@ export default function CustomerReviews() {
                       {review.name}
                     </h3>
                     <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-[#075B32]/60">
-                      EasyDiet community
+                      VITANLY community
                     </p>
                   </div>
 
@@ -199,7 +199,7 @@ export default function CustomerReviews() {
 
       <div className="relative mx-auto mt-2 max-w-[1450px] px-6 text-center sm:px-10">
         <p className="text-[9px] uppercase tracking-[0.28em] text-[#17352A]/50 sm:text-[10px]">
-          Better food. Healthier life.
+          Life, Well Nourished.
         </p>
       </div>
 

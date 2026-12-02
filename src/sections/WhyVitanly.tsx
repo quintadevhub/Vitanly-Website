@@ -23,10 +23,10 @@ const principles = [
   },
 ];
 
-export default function WhyEasyDiet() {
+export default function WhyVitanly() {
   return (
     <section
-      id="why-easydiet"
+      id="why-vitanly"
       className="relative overflow-hidden bg-[#F8EFE3] px-6 py-28 md:px-10 md:py-36 lg:px-14 lg:py-44"
     >
       <div className="relative mx-auto max-w-[1250px]">
@@ -47,7 +47,7 @@ export default function WhyEasyDiet() {
             }}
           >
             <p className="text-[13px] font-semibold uppercase tracking-[0.28em] text-[#075B32]">
-              Why EasyDiet
+              Why VITANLY
             </p>
 
             <div className="mt-6 hidden h-20 w-px bg-[#075B32]/20 lg:block" />
@@ -55,11 +55,11 @@ export default function WhyEasyDiet() {
 
           <div>
 
-            <div className="overflow-hidden">
+            <div className="pb-2">
 
               <motion.h2
-                initial={{ y: "100%" }}
-                whileInView={{ y: 0 }}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
                   duration: 1,
@@ -94,7 +94,7 @@ export default function WhyEasyDiet() {
             >
               We don't believe healthy eating has to mean giving up the
               foods you love or following rules that don't fit your life.
-              EasyDiet is built around a simpler idea — understand what
+              VITANLY is built around a simpler idea — understand what
               works for you, then make it easier to follow.
             </motion.p>
 

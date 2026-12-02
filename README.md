@@ -1,75 +1,59 @@
-# React + TypeScript + Vite
+# VITANLY
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Life, Well Nourished.**
 
-Currently, two official plugins are available:
+VITANLY is a personalised nutrition startup. We create diet plans around each
+person's goals, food preferences and daily routine (weight loss, healthy weight
+gain or a healthier lifestyle) using home-based food rather than crash diets or
+supplements.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Founded by [Arshad Ashrafi](https://quintadev.in/team/arshad-ashrafi) with
+co-founder Shivam Chandra. VITANLY is a [QuintaDev](https://quintadev.in/) venture.
 
-## React Compiler
+- Website: https://vitanly.in
+- Email: info@vitanly.in
+- WhatsApp: +91 97926 42193
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- React, TypeScript and Vite, styled with Tailwind CSS and animated with Framer Motion
+- Supabase for accounts, health assessments, plans and the admin dashboard
+- A Google Apps Script web app ([google-apps-script/enquiries.gs](google-apps-script/enquiries.gs))
+  that saves "Get My Diet Plan" enquiries to a Google Sheet and emails the team
+- Hosted on Vercel; `main` deploys to production
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Run locally
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Requires Node 24 (see `engines` in `package.json`).
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Create a `.env.local` file (never commit it) with:
 
 ```
+VITE_SUPABASE_URL=...
+VITE_SUPABASE_PUBLISHABLE_KEY=...
+VITE_GOOGLE_SHEET_URL=...   # the Apps Script web app URL, ending in /exec
+```
+
+## Build
+
+```bash
+npm run lint
+npm run build
+```
+
+`npm run build` type-checks, builds with Vite, then runs
+[scripts/build-pages.mjs](scripts/build-pages.mjs). That script gives every page
+its own HTML file (title, description, canonical link and social preview tags)
+and writes `sitemap.xml` and `robots.txt`.
+
+The site address used in those files is `https://vitanly.in`. To use another
+address, set the `SITE_URL` environment variable when building.
+
+When you add a route to `src/App.tsx`, add it to the `pages` list in
+`scripts/build-pages.mjs` as well, otherwise the build stops with a message
+naming the missing route.

@@ -17,12 +17,13 @@ const programs = [
 ];
 
 const navigation = [
-  { label: "About EasyDiet", href: "/about" },
+  { label: "About VITANLY", href: "/about" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "Nutrition Guides", href: "/guides" },
   { label: "Resources", href: "/resources" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms & Conditions", href: "/terms" },
 ];
 
@@ -49,20 +50,31 @@ export default function Header() {
   }, []);
 
   // Close navigation after route changes
-  useEffect(() => {
+  const [lastPath, setLastPath] = useState(location.pathname);
+
+  if (lastPath !== location.pathname) {
+    setLastPath(location.pathname);
     setMenuOpen(false);
     setProgramsOpen(false);
-  }, [location.pathname]);
+  }
 
   // Prevent background scrolling while overlays are open
   useEffect(() => {
-    document.body.style.overflow =
-      menuOpen || formOpen ? "hidden" : "";
+    if (!menuOpen) return;
+
+    document.body.style.overflow = "hidden";
+
+    // Escape closes the menu, as keyboard users expect
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
 
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
-  }, [menuOpen, formOpen]);
+  }, [menuOpen]);
 
   return (
     <>
@@ -79,12 +91,12 @@ export default function Header() {
           <Link
             to="/"
             className="relative z-[110] flex shrink-0 items-center"
-            aria-label="EasyDiet Home"
+            aria-label="VITANLY Home"
           >
             <img
-              src="/logo/easydiet-logo.png"
-              alt="EasyDiet.in"
-              className="h-[68px] w-auto object-contain sm:h-[82px] md:h-[100px] lg:h-[108px]"
+              src="/logo/vitanly-logo.svg"
+              alt="VITANLY"
+              className="h-[56px] w-auto object-contain sm:h-[64px] md:h-[74px] lg:h-[80px]"
             />
           </Link>
 
@@ -93,7 +105,7 @@ export default function Header() {
             {/* LOGIN */}
             <Link
               to="/login"
-              className="inline-flex h-10 items-center justify-center rounded-xl border border-[#075B32]/20 bg-[#FFFDF8] px-3 text-xs font-semibold text-[#075B32] shadow-sm transition-colors hover:bg-[#CBE5BA] sm:h-11 sm:px-4 sm:text-sm md:px-5"
+              className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-xl border border-[#075B32]/20 bg-[#FFFDF8] px-3 text-xs font-semibold text-[#075B32] shadow-sm transition-colors hover:bg-[#CBE5BA] max-[359px]:px-2.5 sm:h-11 sm:px-4 sm:text-sm md:px-5"
             >
               Login
             </Link>
@@ -101,10 +113,10 @@ export default function Header() {
             {/* SIGN UP */}
             <Link
               to="/signup"
-              className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-[#075B32] px-3 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#064927] sm:h-11 sm:gap-2 sm:px-4 sm:text-sm md:px-5"
+              className="inline-flex h-10 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-[#075B32] px-3 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#064927] max-[359px]:px-2.5 sm:h-11 sm:gap-2 sm:px-4 sm:text-sm md:px-5"
             >
               <span>Get Started</span>
-              <ArrowUpRight size={15} />
+              <ArrowUpRight size={15} className="max-[359px]:hidden" />
             </Link>
 
             {/* GET MY DIET PLAN */}
@@ -169,11 +181,11 @@ export default function Header() {
                 <Link
                   to="/"
                   onClick={() => setMenuOpen(false)}
-                  aria-label="EasyDiet Home"
+                  aria-label="VITANLY Home"
                 >
                   <img
-                    src="/logo/easydiet-logo.png"
-                    alt="EasyDiet.in"
+                    src="/logo/vitanly-logo-horizontal.svg"
+                    alt="VITANLY"
                     className="h-12 w-auto object-contain"
                   />
                 </Link>
@@ -357,14 +369,14 @@ export default function Header() {
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#075B32]">
-                      Better Food · Healthy Life
+                      Life, Well Nourished
                     </p>
                     <p className="mt-1 text-xs text-[#17352A]/45">
                       Nutrition made personal.
                     </p>
                   </div>
                   <a
-                    href="https://wa.me/918923161712"
+                    href="https://wa.me/919792642193"
                     target="_blank"
                     rel="noreferrer"
                     className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#17352A]/55 transition-colors hover:text-[#075B32]"

@@ -1,77 +1,58 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 
 export default function PageLoader() {
+  const reduceMotion = useReducedMotion();
+  const [done, setDone] = useState(false);
+
+  if (done) return null;
+
   return (
     <motion.div
       initial={{ opacity: 1 }}
       animate={{ opacity: 0 }}
       transition={{
-        duration: 0.7,
-        delay: 0.8,
+        duration: 0.6,
+        delay: reduceMotion ? 0.6 : 1.9,
         ease: [0.76, 0, 0.24, 1],
       }}
-      className="pointer-events-none fixed inset-0 z-[9999] flex items-center justify-center bg-[#F7F4EC]"
+      onAnimationComplete={() => setDone(true)}
+      className="pointer-events-none fixed inset-0 z-[9999] flex items-center justify-center bg-[#F7F4EC] px-6"
     >
-      <div className="flex flex-col items-center">
-
-        {/* Logo */}
+      <div className="flex flex-col items-center text-center">
         <motion.img
-          src="/logo/easydiet-logo.png"
-          alt="EasyDiet"
-          initial={{
-            opacity: 0,
-            y: 18,
-            scale: 0.96,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-            scale: 1,
-          }}
-          transition={{
-            duration: 0.7,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="h-20 w-auto object-contain md:h-24"
+          src="/logo/vitanly-logo.svg"
+          alt="VITANLY"
+          initial={{ opacity: 0, y: 18, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="h-28 w-auto object-contain md:h-36"
         />
 
-        {/* Line */}
         <motion.div
-          initial={{
-            width: 0,
-            opacity: 0,
-          }}
-          animate={{
-            width: 80,
-            opacity: 1,
-          }}
-          transition={{
-            duration: 0.6,
-            delay: 0.25,
-            ease: "easeOut",
-          }}
-          className="mt-5 h-px bg-[#075B32]"
+          initial={{ width: 0, opacity: 0 }}
+          animate={{ width: 80, opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.25, ease: "easeOut" }}
+          className="mt-7 h-px bg-[#075B32]"
         />
 
-        {/* Slogan */}
         <motion.p
-          initial={{
-            opacity: 0,
-            y: 8,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.5,
-            delay: 0.35,
-          }}
-          className="mt-4 text-[9px] font-medium uppercase tracking-[0.28em] text-[#17352A]/60"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="mt-6 font-serif text-2xl italic text-[#17352A] md:text-3xl"
         >
-          Better Food — Healthy Life
+          Life, Well Nourished.
         </motion.p>
 
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+          className="mt-8 text-[10px] font-medium uppercase tracking-[0.24em] text-[#17352A]/65"
+        >
+          A QuintaDev Venture
+        </motion.p>
       </div>
     </motion.div>
   );

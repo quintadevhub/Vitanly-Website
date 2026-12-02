@@ -122,7 +122,7 @@ const faqs = [
 export default function HealthyLifestyle() {
   const openWhatsApp = () => {
     window.open(
-      "https://wa.me/918923161712?text=Hi%20EasyDiet%2C%20I%20want%20to%20know%20more%20about%20the%20Healthy%20Lifestyle%20program.",
+      "https://wa.me/919792642193?text=Hi%20VITANLY%2C%20I%20want%20to%20know%20more%20about%20the%20Healthy%20Lifestyle%20program.",
       "_blank"
     );
   };
@@ -244,7 +244,7 @@ export default function HealthyLifestyle() {
 
               <p className="mt-8 max-w-3xl text-lg leading-8 text-[#17352A]/65">
                 There is no single definition of a healthy lifestyle. Your
-                needs are different from someone else's. EasyDiet focuses on
+                needs are different from someone else's. VITANLY focuses on
                 practical improvements across nutrition, movement, recovery
                 and everyday habits.
               </p>
@@ -261,7 +261,7 @@ export default function HealthyLifestyle() {
 
           <div className="mb-16 max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#B8D9A6]">
-              The EasyDiet difference
+              The VITANLY difference
             </p>
 
             <h2 className="mt-5 text-4xl font-medium leading-tight tracking-[-0.04em] md:text-5xl lg:text-6xl">
@@ -599,7 +599,7 @@ export default function HealthyLifestyle() {
           </Link>
 
           <div className="text-sm text-white/40">
-            EasyDiet — Better Food · Healthy Life
+            VITANLY — Life, Well Nourished
           </div>
 
         </div>

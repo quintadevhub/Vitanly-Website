@@ -157,12 +157,12 @@ export default function AdminDashboard() {
   }
 
   return (
-    <section className="min-h-screen bg-[#F7F4EC] px-5 py-10 text-[#17352A] md:px-10">
+    <section className="min-h-screen bg-[#F7F4EC] px-5 pb-16 pt-32 text-[#17352A] md:px-10 md:pt-40">
       <div className="mx-auto max-w-7xl">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#075B32]">
-              EASYDIET MANAGEMENT
+              VITANLY MANAGEMENT
             </p>
             <h1 className="mt-3 text-3xl font-semibold md:text-5xl">
               Admin Dashboard
