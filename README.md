@@ -39,6 +39,12 @@ VITE_SUPABASE_PUBLISHABLE_KEY=...
 VITE_GOOGLE_SHEET_URL=...   # the Apps Script web app URL, ending in /exec
 ```
 
+## Editing offers, plans and social links
+
+- **Christmas sale** (prices, end date, wording): `src/lib/christmasSale.ts`. Everything sale-related hides itself after the end date.
+- **Plan names, descriptions and services**: `src/lib/plans.ts`. Base prices come from the `diet_packages` table in Supabase.
+- **WhatsApp, Instagram and Facebook links**: `src/components/SocialIcons.tsx`.
+
 ## Build
 
 ```bash
