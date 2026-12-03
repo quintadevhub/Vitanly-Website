@@ -23,12 +23,19 @@ import GuidesIntro from "../sections/GuidesIntro";
 import FAQIntro from "../sections/FAQIntro";
 import FinalCTA from "../sections/FinalCTA";
 import CustomerReviews from "../sections/CustomerReviews";
-
+import ChristmasOffer from "../sections/ChristmasOffer";
+import Snowfall from "../components/christmas/Snowfall";
 
 import DietPlanForm from "../components/DietPlanForm";
+import {
+  MAX_DISCOUNT,
+  openOfferPopup,
+  useSaleActive,
+} from "../lib/christmasSale";
 
 export default function Home() {
   const [formOpen, setFormOpen] = useState(false);
+  const saleActive = useSaleActive();
 
   return (
     <div className="overflow-hidden bg-[#F7F4EC] text-[#17352A]">
@@ -54,11 +61,38 @@ export default function Home() {
 
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#F7F4EC]/25 via-transparent to-[#F7F4EC]/50" />
 
+        {/* Christmas snowfall, behind the text */}
+        {saleActive && <Snowfall count={30} onLight />}
+
         {/* Hero content */}
         <div className="relative z-10 mx-auto flex min-h-screen max-w-[1600px] items-center px-5 pb-24 pt-28 sm:px-8 sm:pt-32 md:px-10 lg:px-14">
           <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[1.03fr_0.97fr] lg:gap-10 xl:gap-14">
             {/* LEFT CONTENT */}
             <div className="relative z-10 w-full max-w-[720px]">
+              {/* Christmas sale badge */}
+              {saleActive && (
+                <motion.button
+                  type="button"
+                  onClick={openOfferPopup}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.05 }}
+                  className="group mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-[#B3261E]/20 bg-white/80 py-1.5 pl-1.5 pr-4 text-left shadow-[0_10px_30px_rgba(179,38,30,0.12)] backdrop-blur-sm transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B3261E] sm:mb-8"
+                >
+                  <span className="shrink-0 rounded-full bg-[#B3261E] px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-white sm:text-[10px]">
+                    🎄 Christmas Sale
+                  </span>
+                  <span className="text-[12px] font-semibold text-[#7F1717] sm:text-[13px]">
+                    Up to {MAX_DISCOUNT}% off · View offer
+                  </span>
+                  <ArrowUpRight
+                    size={15}
+                    aria-hidden="true"
+                    className="shrink-0 text-[#B3261E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </motion.button>
+              )}
+
               {/* Eyebrow */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
@@ -339,6 +373,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* CHRISTMAS OFFER (hides itself when the sale ends) */}
+      <ChristmasOffer />
 
       {/* PHILOSOPHY */}
       {/* <PhilosophyIntro /> */}

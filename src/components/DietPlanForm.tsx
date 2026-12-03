@@ -10,6 +10,10 @@ import { useEffect, useState } from "react";
 interface DietPlanFormProps {
   open: boolean;
   onClose: () => void;
+  /** Saved in the sheet's Source column, e.g. which offer the visitor chose */
+  source?: string;
+  /** Short note shown at the top of the form, e.g. the chosen offer */
+  badge?: string;
 }
 
 interface FormData {
@@ -73,6 +77,8 @@ function validateStep(step: number, data: FormData) {
 export default function DietPlanForm({
   open,
   onClose,
+  source = "VITANLY Website",
+  badge,
 }: DietPlanFormProps) {
   const [step, setStep] = useState(0);
   const [formData, setFormData] =
@@ -155,10 +161,7 @@ export default function DietPlanForm({
         new Date().toISOString(),
       );
 
-      formBody.append(
-        "source",
-        "VITANLY Website",
-      );
+      formBody.append("source", source);
 
       // The Apps Script allows cross-origin reads, so check its reply and
       // only show "submitted" when the sheet actually accepted the entry.
@@ -259,6 +262,13 @@ export default function DietPlanForm({
                 <p className="mt-1 text-sm text-[#17352A]/50">
                   Get your personalised diet plan
                 </p>
+
+                {badge && (
+                  <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#B3261E] px-3 py-1 text-[11px] font-semibold text-white">
+                    <span aria-hidden="true">🎄</span>
+                    {badge}
+                  </p>
+                )}
               </div>
 
               <button

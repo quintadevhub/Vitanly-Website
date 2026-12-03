@@ -7,6 +7,10 @@ import Footer from "./components/Footer";
 import Header from "./components/Header";
 import PageLoader from "./components/PageLoader";
 import RouteEffects from "./components/RouteEffects";
+import SaleTicker from "./components/christmas/SaleTicker";
+import OfferPopup from "./components/christmas/OfferPopup";
+import DietFormHost from "./components/christmas/DietFormHost";
+import { FloatingSocial } from "./components/SocialIcons";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -70,7 +74,10 @@ function App() {
       <RouteEffects />
       <PageLoader />
 
-      <div className="min-h-screen bg-[#F7F4EC] text-[#17352A]">
+      {/* Christmas sale bar: hides itself when the sale ends */}
+      <SaleTicker />
+
+      <div className="min-h-screen bg-[#F7F4EC] pt-[var(--sale-bar-h,0px)] text-[#17352A]">
         <Header />
 
         <main>
@@ -165,6 +172,11 @@ function App() {
 
         <Footer />
       </div>
+
+      {/* Christmas offer pop-up and the shared diet plan form it opens */}
+      <FloatingSocial />
+      <OfferPopup />
+      <DietFormHost />
     </BrowserRouter>
     </MotionConfig>
   );

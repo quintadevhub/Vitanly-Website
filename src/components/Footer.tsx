@@ -1,5 +1,19 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import {
+  FACEBOOK_URL,
+  FacebookIcon,
+  INSTAGRAM_URL,
+  InstagramIcon,
+  WHATSAPP_URL,
+  WhatsAppIcon,
+} from "./SocialIcons";
+
+const socials = [
+  { label: "Instagram", href: INSTAGRAM_URL, Icon: InstagramIcon },
+  { label: "Facebook", href: FACEBOOK_URL, Icon: FacebookIcon },
+  { label: "WhatsApp", href: WHATSAPP_URL, Icon: WhatsAppIcon },
+];
 
 const columns = [
   {
@@ -58,6 +72,22 @@ export default function Footer() {
             >
               info@vitanly.in
             </a>
+
+            <ul aria-label="Follow VITANLY" className="mt-6 flex gap-3">
+              {socials.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`VITANLY on ${label} (opens in a new tab)`}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-[#CBE5BA] hover:bg-[#CBE5BA] hover:text-[#102A20]"
+                  >
+                    <Icon size={19} />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <nav

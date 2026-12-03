@@ -80,7 +80,7 @@ export default function Header() {
     <>
       {/* MAIN HEADER */}
       <header
-        className={`fixed left-0 top-0 z-[100] w-full transition-all duration-500 ${
+        className={`fixed left-0 top-[var(--sale-bar-h,0px)] z-[100] w-full transition-all duration-500 ${
           scrolled
             ? "bg-[#FFFDF8]/95 shadow-[0_8px_35px_rgba(23,53,42,0.06)] backdrop-blur-xl"
             : "bg-transparent"
