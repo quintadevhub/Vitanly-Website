@@ -54,3 +54,66 @@
     }
   }
 }
+
+/* Christmas sale: snowfall and the moving offer bar */
+@layer components {
+  .vt-snowflake {
+    position: absolute;
+    top: -2%;
+    border-radius: 9999px;
+    background: #ffffff;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
+    animation-name: vt-snow;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .vt-snowflake-light {
+    box-shadow:
+      0 0 0 1px rgba(23, 53, 42, 0.1),
+      0 1px 5px rgba(23, 53, 42, 0.28);
+  }
+
+  @keyframes vt-snow {
+    from {
+      top: -2%;
+      transform: translateX(0);
+    }
+    to {
+      top: 102%;
+      transform: translateX(var(--drift, 0px));
+    }
+  }
+
+  .vt-ticker {
+    mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  }
+
+  .vt-ticker-track {
+    animation: vt-ticker 45s linear infinite;
+  }
+
+  .vt-ticker:hover .vt-ticker-track,
+  .vt-ticker:focus-within .vt-ticker-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes vt-ticker {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vt-snowflake {
+      display: none;
+    }
+
+    .vt-ticker-track {
+      animation: none;
+    }
+  }
+}

@@ -12,6 +12,12 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import {
+  SALE_ENDS_LABEL,
+  saleOfferFor,
+  useSaleActive,
+} from "../lib/christmasSale";
+import { planDetailsFor } from "../lib/plans";
 
 type DietPackage = {
   id: string;
@@ -108,6 +114,7 @@ export default function ProgramsIntro() {
   const [packagesLoading, setPackagesLoading] = useState(true);
   const [packagesError, setPackagesError] = useState("");
   const [expandedPlan, setExpandedPlan] = useState<string | null>(null);
+  const saleActive = useSaleActive();
 
   useEffect(() => {
     let cancelled = false;
@@ -441,22 +448,39 @@ export default function ProgramsIntro() {
             packages.length > 0 && (
               <div className="grid items-start gap-6 md:grid-cols-3">
                 {packages.map((plan, index) => {
-                  const originalPrice = plan.original_price_paise;
-                  const hasDiscount =
-                    originalPrice !== null &&
-                    originalPrice > plan.price_paise;
+                  // During the Christmas sale the original and regular
+                  // prices are both struck through before the Christmas price
+                  const offer = saleActive
+                    ? saleOfferFor(plan.duration_days)
+                    : undefined;
+                  const salePrice = offer ? offer.price * 100 : null;
+                  const price = salePrice ?? plan.price_paise;
+                  const struckPrices = (
+                    offer
+                      ? [offer.original * 100, offer.regular * 100]
+                      : [plan.original_price_paise]
+                  ).filter(
+                    (value): value is number => value !== null && value > price
+                  );
+                  const originalPrice = struckPrices[0] ?? null;
+                  const hasDiscount = originalPrice !== null;
 
                   const discount = hasDiscount
                     ? Math.round(
-                        ((originalPrice - plan.price_paise) /
-                          originalPrice) *
-                          100
+                        ((originalPrice - price) / originalPrice) * 100
                       )
                     : 0;
 
-                  const features = Array.isArray(plan.features)
-                    ? plan.features
-                    : [];
+                  // Names, descriptions and services from src/lib/plans.ts
+                  const details = planDetailsFor(plan.duration_days);
+                  const planName = details?.name ?? plan.name;
+                  const planDescription =
+                    details?.description ?? plan.description;
+                  const services = details
+                    ? details.services
+                    : (Array.isArray(plan.features) ? plan.features : []).map(
+                        (title) => ({ title, text: "" })
+                      );
 
                   const isPopular = index === 1;
                   const isExpanded = expandedPlan === plan.id;
@@ -517,27 +541,51 @@ export default function ProgramsIntro() {
                           isPopular ? "text-[#B8D9A6]" : "text-[#075B32]"
                         }`}
                       >
-                        {plan.duration_days} days
+                        {details
+                          ? `${details.length} · ${plan.duration_days} days`
+                          : `${plan.duration_days} days`}
                       </p>
 
                       <h3 className="mt-2 text-2xl font-medium tracking-[-0.04em]">
-                        {plan.name}
+                        {planName}
                       </h3>
+
+                      {details?.tag && (
+                        <p
+                          className={`mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] ${
+                            isPopular
+                              ? "bg-white/10 text-[#CBE5BA]"
+                              : "bg-[#E6F2DE] text-[#075B32]"
+                          }`}
+                        >
+                          {details.tag}
+                        </p>
+                      )}
+
+                      {salePrice !== null && (
+                        <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#B3261E] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+                          <span aria-hidden="true">🎄</span>
+                          Christmas price · till {SALE_ENDS_LABEL.split(",")[0]}
+                        </p>
+                      )}
 
                       <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                         <span className="text-4xl font-semibold tracking-[-0.06em]">
-                          {formatINR(plan.price_paise)}
+                          {formatINR(price)}
                         </span>
 
                         {hasDiscount && (
                           <span
-                            className={`text-sm line-through ${
+                            className={`flex gap-2 text-sm ${
                               isPopular
                                 ? "text-white/65"
                                 : "text-[#17352A]/65"
                             }`}
                           >
-                            {formatINR(originalPrice)}
+                            <span className="sr-only">Was </span>
+                            {struckPrices.map((value) => (
+                              <s key={value}>{formatINR(value)}</s>
+                            ))}
                           </span>
                         )}
                       </div>
@@ -564,7 +612,7 @@ export default function ProgramsIntro() {
                         }`}
                       >
                         <div className="min-h-0 overflow-hidden">
-                          {plan.description && (
+                          {planDescription && (
                             <p
                               className={`text-sm leading-6 ${
                                 isPopular
@@ -572,7 +620,7 @@ export default function ProgramsIntro() {
                                   : "text-[#17352A]/60"
                               }`}
                             >
-                              {plan.description}
+                              {planDescription}
                             </p>
                           )}
 
@@ -585,9 +633,7 @@ export default function ProgramsIntro() {
                               }`}
                             >
                               You save{" "}
-                              {formatINR(
-                                originalPrice - plan.price_paise
-                              )}
+                              {formatINR(originalPrice - price)}
                             </p>
                           )}
 
@@ -609,9 +655,19 @@ export default function ProgramsIntro() {
                             What&apos;s included
                           </p>
 
+                          {details?.includesPrevious && (
+                            <p
+                              className={`mt-3 text-sm font-semibold ${
+                                isPopular ? "text-white" : "text-[#17352A]"
+                              }`}
+                            >
+                              {details.includesPrevious}
+                            </p>
+                          )}
+
                           <ul className="mt-4 space-y-3">
-                            {features.length > 0 ? (
-                              features.map((feature, featureIndex) => (
+                            {services.length > 0 ? (
+                              services.map((service, featureIndex) => (
                                 <li
                                   key={`${plan.id}-${featureIndex}`}
                                   className="flex items-start gap-3"
@@ -633,7 +689,20 @@ export default function ProgramsIntro() {
                                         : "text-[#17352A]/70"
                                     }`}
                                   >
-                                    {feature}
+                                    <span
+                                      className={`block font-semibold ${
+                                        isPopular
+                                          ? "text-white"
+                                          : "text-[#17352A]"
+                                      }`}
+                                    >
+                                      {service.title}
+                                    </span>
+                                    {service.text && (
+                                      <span className="block text-[13px] leading-5">
+                                        {service.text}
+                                      </span>
+                                    )}
                                   </span>
                                 </li>
                               ))
